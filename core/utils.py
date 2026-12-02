@@ -34,6 +34,21 @@ def find_ffmpeg(base_path: Optional[Path] = None) -> Optional[Path]:
     return Path(system_ffmpeg) if system_ffmpeg else None
 
 
+def find_ffprobe(base_path: Optional[Path] = None) -> Optional[Path]:
+    """Procura o FFprobe local (ao lado do FFmpeg) ou no PATH."""
+    base = base_path or get_app_base()
+    executable = "ffprobe.exe" if os.name == "nt" else "ffprobe"
+    candidates = [base / "ffmpeg" / "bin" / executable, base / executable]
+    bundle_path = getattr(sys, "_MEIPASS", None)
+    if bundle_path:
+        candidates.append(Path(bundle_path) / "ffmpeg" / "bin" / executable)
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    system_ffprobe = shutil.which("ffprobe")
+    return Path(system_ffprobe) if system_ffprobe else None
+
+
 def get_ffmpeg_path() -> Optional[str]:
     """Compatibilidade com as engines antigas."""
     ffmpeg = find_ffmpeg()

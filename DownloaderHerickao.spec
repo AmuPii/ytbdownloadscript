@@ -7,7 +7,6 @@ datas = [('ffmpeg', 'ffmpeg')] + tmp_ret[0] + ctk_ret[0]
 binaries = tmp_ret[1] + ctk_ret[1]
 hiddenimports = tmp_ret[2] + ctk_ret[2]
 
-
 a = Analysis(
     ['youtube_downloader_window.py'],
     pathex=[],
@@ -21,6 +20,7 @@ a = Analysis(
     noarchive=False,
     optimize=0,
 )
+
 pyz = PYZ(a.pure)
 
 exe = EXE(
@@ -33,7 +33,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,  # 🔥 mais seguro
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
