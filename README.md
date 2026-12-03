@@ -81,7 +81,7 @@ Este projeto foi construído com ferramentas open-source:
 
 Linguagem: Python 3
 
-Interface Gráfica: CustomTkinter (Modern UI)
+Interface Gráfica: PySide6 (Qt6 Modern UI)
 
 Engine de Download: yt-dlp 
 

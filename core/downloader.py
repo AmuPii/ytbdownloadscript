@@ -33,7 +33,6 @@ class DownloadRequest:
     output_dir: Path
     quality: str = "Melhor"
     filename: str = ""
-    use_chrome_cookies: bool = False
 
 
 def validate_url(url: str) -> bool:
@@ -312,8 +311,6 @@ class DownloaderEngine:
         }
         if request.quality == "MP3":
             options["postprocessors"] = [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "192"}]
-        if request.use_chrome_cookies:
-            options["cookiesfrombrowser"] = ("chrome",)
 
         self.log.info("Iniciando download: %s (%s)", request.url, request.quality)
         before_download = {path.resolve() for path in request.output_dir.iterdir() if path.is_file()}

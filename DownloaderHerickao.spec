@@ -2,10 +2,9 @@
 from PyInstaller.utils.hooks import collect_all
 
 tmp_ret = collect_all('yt_dlp')
-ctk_ret = collect_all('customtkinter')
-datas = [('ffmpeg', 'ffmpeg')] + tmp_ret[0] + ctk_ret[0]
-binaries = tmp_ret[1] + ctk_ret[1]
-hiddenimports = tmp_ret[2] + ctk_ret[2]
+datas = [('ffmpeg', 'ffmpeg')] + tmp_ret[0]
+binaries = tmp_ret[1]
+hiddenimports = ['PySide6.QtSvg'] + tmp_ret[2]
 
 a = Analysis(
     ['youtube_downloader_window.py'],
@@ -16,7 +15,17 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=[
+        'PySide6.QtWebEngineWidgets',
+        'PySide6.QtWebEngineCore',
+        'PySide6.QtWebEngineQuick',
+        'PySide6.Qt3DCore',
+        'PySide6.Qt3DRender',
+        'PySide6.QtQuick',
+        'PySide6.QtQml',
+        'PySide6.QtPdf',
+        'tkinter',
+    ],
     noarchive=False,
     optimize=0,
 )
@@ -33,7 +42,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=False,  # 🔥 mais seguro
+    upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
