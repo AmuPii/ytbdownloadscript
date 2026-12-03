@@ -92,4 +92,3 @@ Desenvolvido por Herickão.
 
 Uso livre para fins pessoais.
 
-<img width="702" height="812" alt="image" src="https://github.com/user-attachments/assets/68e008c5-2e92-4218-b718-6a030f1505be" />
